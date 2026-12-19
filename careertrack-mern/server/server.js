@@ -10,7 +10,23 @@ import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
 const app = express();
 app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://careertracke-frontend.vercel.app",
+  "https://careertracke-frontend-gqwf79ag2-careertrack-team.vercel.app",
+  "https://careertracke-frontend-git-main-careertrack-team.vercel.app"
+];
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin) || origin.endsWith(".vercel.app")) {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
+  credentials: true
+}));
 app.use(express.json({ limit: "20kb" }));
 if (process.env.NODE_ENV !== "production") app.use(morgan("dev"));
 app.use("/api", rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: true, legacyHeaders: false }));
