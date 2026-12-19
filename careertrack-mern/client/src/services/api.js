@@ -6,11 +6,24 @@ const api = axios.create({
   headers: { "Content-Type": "application/json" }
 });
 
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("careertrack_token");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
 export function readableError(error) {
   return error.response?.data?.message || (error.code === "ECONNABORTED"
     ? "The server took too long to respond."
     : "Could not connect to the server. Check that the backend is running.");
 }
+export const authApi = {
+  register: data => api.post("/auth/register", data),
+  login: data => api.post("/auth/login", data),
+  profile: () => api.get("/auth/profile"),
+  updateProfile: data => api.put("/auth/profile", data)
+};
 export const applicationApi = {
   list: params => api.get("/applications", { params }),
   get: id => api.get(`/applications/${id}`),

@@ -7,7 +7,7 @@ export default function Layout() {
       <div className="brand"><span className="brand-icon"><BriefcaseBusiness size={21}/></span><span>career<span className="brand-accent">track</span></span></div>
       <div className="side-label">WORKSPACE</div>
       <nav>
-        <NavLink to="/" end><LayoutDashboard size={18}/> Dashboard</NavLink>
+        <NavLink to="/dashboard"><LayoutDashboard size={18}/> Dashboard</NavLink>
         <NavLink to="/applications"><ListChecks size={18}/> My applications</NavLink>
         <NavLink to="/add"><Plus size={18}/> Add application</NavLink>
       </nav>
